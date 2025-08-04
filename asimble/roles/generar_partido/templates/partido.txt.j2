@@ -1,0 +1,14 @@
+
+** INFORMACION DEL PARTIDO UNIR **
+
+First Name: {{ first_name }}.
+Last Name: {{ last_name }}.
+City: {{ city }}.
+id: {{ id }}.
+
+First Name: {{ (json.content | from_json)[0].first_name }}.
+Last Name: {{ (json.content | from_json)[0].last_name }}.
+City: {{ (json.content | from_json)[0].address.city }}.
+id: {{ (json.content | from_json)[0].id }}.
+
+Fecha: {{ ansible_date_time.iso8601 }}.

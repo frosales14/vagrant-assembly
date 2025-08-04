@@ -1,0 +1,19 @@
+- name: Obtener segundo jugador desde API
+  uri:
+    url: "https://random-data-api.com/api/users/random_user?size=1"
+    return_content: yes
+  register: json
+
+- name: Generar archivo partido.txt
+  template:
+    src: partido.txt.j2
+    dest: /vagrant/partido.txt
+
+- name: Mostrar archivo por pantalla
+  command: cat /vagrant/partido.txt
+  register: partido_output
+  changed_when: false
+
+- name: Mostrar contenido del partido
+  debug:
+    msg: "{{ partido_output.stdout }}"
