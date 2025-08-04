@@ -1,0 +1,10 @@
+- hosts: all
+  become: true
+  vars:
+    first_name: Aitor
+    last_name: Menta
+    city: Madrid
+  vars_files:
+    - vars/partido_vars.yml
+  roles:
+    - generar_partido
